@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rappel — statut, catégories, droit civil</title>
+<style>
+
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:11px 0;
+ padding:11px 13px;background:#FCF9FB;border:1px solid var(--filet);border-radius:9px}
+.champ .lb{flex:1 1 340px;font-size:15px}
+.champ .pts{font-size:12px;color:var(--gris-moyen);white-space:nowrap}
+input.num,select.ch{font-family:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--gris);min-width:210px}
+input.num{min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+input.num:focus,select.ch:focus{outline:none;border-color:var(--prune)}
+input.num:disabled,select.ch:disabled{background:#F1EBEF;color:var(--gris-moyen);cursor:not-allowed}
+.champ.just{border-color:#BFE0CC;background:#F3FAF5}
+.champ.faux{border-color:#EFC9C9;background:#FDF5F5}
+.verdict{font-weight:800;font-size:13px;white-space:nowrap}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn:disabled{background:#C9B7C3;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--filet)}
+.btn.sec:hover{background:var(--prune-clair)}
+.barre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.fige{display:inline-block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:6px 11px;border-radius:20px}
+.corr{display:none;margin-top:16px}.corr.on{display:block}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;
+ background:var(--prune-fonce);color:#fff;border-radius:10px;padding:18px 22px;margin:18px 0}
+.score .gros{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#fff}
+.score .lib{font-size:14px;color:#EAD3E3}
+.opt{display:block;background:#fff;border:1.5px solid var(--filet);border-radius:9px;
+ padding:11px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-right:10px}
+.opt.sel{border-color:var(--prune);background:var(--prune-clair)}
+.opt.bonne{border-color:var(--ok);background:#F3FAF5}
+.opt.mauvaise{border-color:var(--ko);background:#FDF5F5}
+.opt.verrou{cursor:not-allowed}
+.qbloc{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:18px 20px;margin:16px 0}
+.qnum{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.qth{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:4px 9px;border-radius:20px;margin-left:8px}
+.qen{font-size:16.5px;font-weight:700;color:var(--vert);margin:8px 0 4px}
+.multi{font-size:12.5px;color:var(--gris-moyen);font-style:italic;margin-bottom:6px}
+.prog{height:8px;background:var(--filet);border-radius:20px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:var(--prune);width:0;transition:width .25s}
+.sticky{position:sticky;bottom:0;background:var(--creme);padding:12px 0;border-top:1px solid var(--filet)}
+@media print{.btn,.sticky{display:none}}
+
+
+.phrase{flex:1 1 360px;font-size:15.5px}
+.phrase .trou{display:inline-block;min-width:70px;border-bottom:2px dotted var(--accent);text-align:center;color:var(--accent);font-weight:800}
+select.ch{min-width:170px}
+
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;border:1.5px solid var(--filet);
+ border-radius:9px;background:#fff;color:var(--gris);resize:vertical;margin-top:8px}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac:disabled{background:#F1EBEF;color:var(--gris-moyen)}
+.cpt{font-size:12.5px;color:var(--gris-moyen);margin-top:5px}
+.modele{display:none;margin-top:12px}.modele.on{display:block}
+.auto label{display:block;background:#fff;border:1.5px solid var(--filet);border-radius:9px;padding:9px 13px;margin:7px 0;font-size:14.8px;cursor:pointer}
+.auto input{margin-right:9px}
+.qr{font-weight:700;color:var(--vert);margin:6px 0 0}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP · Savoirs généraux <span>/</span> Rappel sur les modules 1 à 3</div><h1>Rappel — statut, catégories, droit civil</h1><p class="sous">5 questions · environ 5 minutes · sans support · non noté</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">CE QUE VOUS ALLEZ FAIRE</span>Cinq minutes, sans support, sur les modules 1 à 3. <b>Une fois un atelier validé, vos réponses sont figées</b> et la correction s'affiche : lisez-la avant de passer au suivant. Vous pouvez recommencer l'exercice entier à tout moment, ce qui remet tout à zéro. Aucun résultat n'est transmis.</div>
+<div class="enc ci"><span class="t">LA RÈGLE DU RAPPEL</span>Ni fiche, ni vidéo, ni recherche : rien n'est noté, il n'y a donc rien à gagner à chercher la réponse ailleurs. C'est l'effort de mémoire qui fait retenir.</div>
+</div>
+
+<div id="ateliers"></div>
+<div id="final"></div>
+
+<div class="barre sticky">
+ <button class="btn sec" id="rejouer">↻ Recommencer l'exercice</button>
+ <span style="font-size:13px;color:var(--gris-moyen)">Le rejeu efface toutes les réponses et les corrections.</span>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+const EX = [
+ {
+  "titre": "Questions 1 à 4 — Exact ou inexact ?",
+  "sub": "Sans support · 4 affirmations",
+  "consigne": "Pour chaque affirmation, dites si elle est exacte.",
+  "champs": [
+   {
+    "id": "a0q0",
+    "lb": "Sous communauté légale, l'époux qui emprunte seul engage aussi les biens du couple.",
+    "options": [
+     "Exact",
+     "Inexact"
+    ],
+    "rep": 1,
+    "pts": 1
+   },
+   {
+    "id": "a0q1",
+    "lb": "Le mandataire non exclusif doit justifier du même niveau de capacité que le courtier.",
+    "options": [
+     "Exact",
+     "Inexact"
+    ],
+    "rep": 0,
+    "pts": 1
+   },
+   {
+    "id": "a0q2",
+    "lb": "Un intermédiaire peut se faire payer par le client dès que le dossier est complet.",
+    "options": [
+     "Exact",
+     "Inexact"
+    ],
+    "rep": 1,
+    "pts": 1
+   },
+   {
+    "id": "a0q3",
+    "lb": "Garder le silence sur une information décisive que l'on connaît peut vicier le consentement du client.",
+    "options": [
+     "Exact",
+     "Inexact"
+    ],
+    "rep": 0,
+    "pts": 1
+   }
+  ]
+ },
+ {
+  "titre": "Question 5 — Avec vos mots",
+  "sub": "Restitution libre · non notée",
+  "consigne": "Répondez en deux lignes, sans rien consulter. Comparez ensuite avec la réponse modèle et cochez ce que vous aviez.",
+  "redac": [
+   {
+    "q": "Avec vos mots : pourquoi demander dès le premier rendez-vous si le client est marié, et avec ou sans contrat ?",
+    "modele": "Parce que le régime matrimonial décide de qui doit signer et de ce que le prêteur pourra saisir. Sans contrat, c'est la communauté légale : sans le consentement exprès du conjoint, l'emprunt n'engage que les biens propres et les revenus de l'emprunteur, et le dossier risque d'être refusé.",
+    "points": [
+     "Le régime décide de qui doit signer",
+     "Sans contrat : communauté légale",
+     "Sans consentement exprès : biens propres et revenus seulement"
+    ]
+   }
+  ]
+ }
+];
+const REFLEXES = "Ce que vous venez de retrouver sans support est ce que vous retiendrez. Ce qui vous a manqué : relisez les fiches mémo des modules 1 à 3.";
+
+const TOTAL = EX.reduce((s,a)=>s+(a.redac?0:a.champs.reduce((t,c)=>t+c.pts,0)),0);
+const NOTES = EX.filter(a=>!a.redac).length;
+const etat = EX.map(()=>({valide:false,score:0,auto:null}));
+const MIN = 40;
+function phrase(lb){ return lb.replace('…','<span class="trou">…</span>'); }
+function rendre(){
+  document.getElementById('ateliers').innerHTML = EX.map((a,i)=>{
+    if(a.redac){
+      return `<h2><span class="num">${i+1} ·</span>${a.titre}</h2>
+      <div class="carte" id="at${i}"><p style="font-size:14.5px;color:var(--gris-moyen);margin-top:0">${a.sub}</p>
+      <div class="situ">${a.consigne}</div>
+      ${a.redac.map((r,k)=>`<div class="qbloc"><div class="qr">${r.q}</div>
+        <textarea class="redac" id="r${i}_${k}" rows="4" placeholder="Votre réponse, avec vos mots…"></textarea>
+        <div class="cpt" id="cpt${i}_${k}">0 caractère — ${MIN} au minimum</div>
+        <div class="modele" id="m${i}_${k}"><div class="enc"><span class="t">RÉPONSE MODÈLE</span>${r.modele}</div>
+        <div class="auto"><div class="multi">Cochez les points que votre réponse contenait :</div>
+        ${r.points.map((p,j)=>`<label><input type="checkbox" id="p${i}_${k}_${j}"> ${p}</label>`).join('')}</div></div></div>`).join('')}
+      <div class="barre"><button class="btn" id="btn${i}">Valider mes réponses</button>
+        <span class="pts">Atelier non noté : auto-évaluation</span><span id="fige${i}"></span></div></div>`;
+    }
+    const pts = a.champs.reduce((t,c)=>t+c.pts,0);
+    return `
+    <h2><span class="num">${i+1} ·</span>${a.titre}</h2>
+    <div class="carte" id="at${i}">
+      <p style="font-size:14.5px;color:var(--gris-moyen);margin-top:0">${a.sub}</p>
+      <div class="situ">${a.consigne}</div>
+      ${a.champs.map(c=>`
+        <div class="champ" id="ch_${c.id}">
+          <span class="phrase">${phrase(c.lb)}</span>
+          <select class="ch" id="${c.id}"><option value="">— choisir —</option>${c.options.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>
+          
+          <span class="verdict" id="v_${c.id}"></span>
+        </div>`).join('')}
+      <div class="barre">
+        <button class="btn" id="btn${i}">Valider l'atelier ${i+1}</button>
+        <span class="pts">Correction immédiate</span>
+        <span id="fige${i}"></span>
+      </div>
+    </div>`;
+  }).join('');
+  EX.forEach((a,i)=>{
+    document.getElementById('btn'+i).addEventListener('click',()=>valider(i));
+    if(a.redac) a.redac.forEach((r,k)=>document.getElementById(`r${i}_${k}`).addEventListener('input',e=>{
+      const n=e.target.value.trim().length;
+      document.getElementById(`cpt${i}_${k}`).textContent = n+(n>1?' caractères':' caractère')+(n<MIN?' — encore '+(MIN-n):' — longueur suffisante');}));
+  });
+}
+function valider(i){
+  if(etat[i].valide) return;
+  const a = EX[i];
+  if(a.redac){
+    for(let k=0;k<a.redac.length;k++){ const el=document.getElementById(`r${i}_${k}`);
+      if(el.value.trim().length<MIN){ alert('Rédigez au moins '+MIN+' caractères pour chaque question avant de valider.'); el.focus(); return; } }
+    a.redac.forEach((r,k)=>{ document.getElementById(`r${i}_${k}`).disabled=true; document.getElementById(`m${i}_${k}`).classList.add('on'); });
+    etat[i] = {valide:true, score:0, auto:'en_cours'};
+    const b=document.getElementById('btn'+i); b.textContent="Valider mon auto-évaluation";
+    b.onclick=null; b.replaceWith(b.cloneNode(true));
+    document.getElementById('btn'+i).addEventListener('click',()=>{
+      let n=0,t=0; a.redac.forEach((r,k)=>r.points.forEach((p,j)=>{t++; const c=document.getElementById(`p${i}_${k}_${j}`); if(c.checked)n++; c.disabled=true;}));
+      etat[i].auto=n+' / '+t; const bb=document.getElementById('btn'+i); bb.textContent='Atelier validé'; bb.disabled=true;
+      document.getElementById('fige'+i).innerHTML='<span class="fige">Réponses figées</span>'; bilan(); });
+    return;
+  }
+  for(const c of a.champs){
+    const el = document.getElementById(c.id);
+    if(el.value===''){ alert("Répondez à toutes les lignes de l'atelier avant de valider."); el.focus(); return; }
+  }
+  let score = 0;
+  a.champs.forEach(c=>{
+    const el = document.getElementById(c.id);
+    const juste = parseInt(el.value,10) === c.rep;
+    if(juste) score += c.pts;
+    el.disabled = true;
+    document.getElementById('ch_'+c.id).classList.add(juste?'just':'faux');
+    const v = document.getElementById('v_'+c.id);
+    v.className = 'verdict ' + (juste?'ok':'ko');
+    v.textContent = juste ? '✓ juste' : '✗ attendu : ' + c.options[c.rep];
+  });
+  etat[i] = {valide:true, score:score};
+  const b = document.getElementById('btn'+i);
+  b.textContent = 'Atelier validé'; b.disabled = true;
+  document.getElementById('fige'+i).innerHTML = '<span class="fige">Réponses figées</span>';
+  bilan();
+}
+function bilan(){
+  const faits = etat.filter(e=>e.valide && e.auto!=='en_cours').length;
+  if(faits < EX.length){
+    document.getElementById('final').innerHTML =
+      `<div class="carte"><div class="enc"><span class="t">AVANCEMENT</span>${faits} atelier${faits>1?'s':''} sur ${EX.length} validé${faits>1?'s':''}.</div></div>`;
+    return;
+  }
+  const s = etat.reduce((t,e)=>t+e.score,0);
+  const pct = Math.round(s/TOTAL*100);
+  let mot;
+  if(pct>=90) mot = "Tout est revenu sans support : ces notions sont installées.";
+  else if(pct>=70) mot = "L'essentiel est revenu. Relisez dans la fiche mémo le point qui vous a échappé.";
+  else if(pct>=50) mot = "Plusieurs notions ne sont pas revenues : relisez la fiche mémo correspondante.";
+  else mot = "Reprenez la vidéo et la fiche mémo du module concerné.";
+  document.getElementById('final').innerHTML = `
+   <h2><span class="num">${EX.length+1} ·</span>Ce qui est revenu</h2>
+   <div class="score"><span class="gros">${s} / ${TOTAL}</span><span class="lib">${pct} % de réponses retrouvées · non noté</span></div>
+   <div class="carte">
+    <table><thead><tr><th>Atelier</th><th>Résultat</th></tr></thead><tbody>
+    ${EX.map((a,i)=>`<tr><td>${a.titre}</td><td class="n">${a.redac?('auto-évaluation : '+etat[i].auto+' points'):(etat[i].score+' / '+a.champs.reduce((t,c)=>t+c.pts,0))}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td class="n">${s} / ${TOTAL}</td></tr>
+    </tbody></table>
+    <div class="enc"><span class="t">CE QUE VOUS EN FAITES</span>${mot}</div>
+    <div class="enc ci"><span class="t">POUR LA SUITE</span>${REFLEXES}</div>
+   </div>`;
+}
+document.getElementById('rejouer').addEventListener('click',()=>{ location.reload(); });
+rendre();
+</script>
+</body></html>
